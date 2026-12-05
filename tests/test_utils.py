@@ -7,13 +7,13 @@ from copy import copy as shallow_copy
 import pytest
 from markupsafe import Markup
 
-from view.utils import consume
-from view.utils import generate_lorem_ipsum
-from view.utils import LRUCache
-from view.utils import missing
-from view.utils import object_type_repr
-from view.utils import select_autoescape
-from view.utils import urlize
+from pboot.view.utils import consume
+from pboot.view.utils import generate_lorem_ipsum
+from pboot.view.utils import LRUCache
+from pboot.view.utils import missing
+from pboot.view.utils import object_type_repr
+from pboot.view.utils import select_autoescape
+from pboot.view.utils import urlize
 
 
 class TestLRUCache:

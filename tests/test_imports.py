@@ -1,11 +1,11 @@
 import pytest
 
-from view.environment import Environment
-from view.exceptions import TemplateNotFound
-from view.exceptions import TemplatesNotFound
-from view.exceptions import TemplateSyntaxError
-from view.exceptions import UndefinedError
-from view.loaders import DictLoader
+from pboot.view.environment import Environment
+from pboot.view.exceptions import TemplateNotFound
+from pboot.view.exceptions import TemplatesNotFound
+from pboot.view.exceptions import TemplateSyntaxError
+from pboot.view.exceptions import UndefinedError
+from pboot.view.loaders import DictLoader
 
 
 @pytest.fixture

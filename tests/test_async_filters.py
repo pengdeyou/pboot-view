@@ -6,8 +6,8 @@ import pytest
 import trio
 from markupsafe import Markup
 
-from view import Environment
-from view.async_utils import auto_aiter
+from pboot.view import Environment
+from pboot.view.async_utils import auto_aiter
 
 
 async def make_aiter(iter):

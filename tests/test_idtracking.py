@@ -1,5 +1,5 @@
-from view import nodes
-from view.idtracking import symbols_for_node
+from pboot.view import nodes
+from pboot.view.idtracking import symbols_for_node
 
 
 def test_basics():

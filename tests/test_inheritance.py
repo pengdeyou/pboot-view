@@ -1,9 +1,9 @@
 import pytest
 
-from view import DictLoader
-from view import Environment
-from view import TemplateRuntimeError
-from view import TemplateSyntaxError
+from pboot.view import DictLoader
+from pboot.view import Environment
+from pboot.view import TemplateRuntimeError
+from pboot.view import TemplateSyntaxError
 
 LAYOUTTEMPLATE = """\
 |{% block block1 %}block 1 from layout{% endblock %}

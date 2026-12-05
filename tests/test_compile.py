@@ -3,9 +3,9 @@ import re
 
 import pytest
 
-from view import UndefinedError
-from view.environment import Environment
-from view.loaders import DictLoader
+from pboot.view import UndefinedError
+from pboot.view.environment import Environment
+from pboot.view.loaders import DictLoader
 
 
 def test_filters_deterministic(tmp_path):

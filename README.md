@@ -3,14 +3,14 @@
 The template engine that ships with [pboot](https://gitee.com/pboot-org/pboot).
 
 It is a fork of **Jinja2 3.1.6** (BSD-3-Clause, Pallets) with exactly one
-structural change: the import package is `view` instead of `jinja2`, so
+structural change: the import package is `pboot.view` instead of `jinja2`, so
 pboot can depend on a template engine it owns rather than on a third-party
 package that may change under it. Everything else is upstream behaviour,
 byte for byte — `Environment`, `Template`, the loaders, the filters, the
 tests-as-documentation, the sandbox, the extensions, the async support.
 
 ```python
-from view import Environment, FileSystemLoader, select_autoescape
+from pboot.view import Environment, FileSystemLoader, select_autoescape
 
 env = Environment(
     loader=FileSystemLoader("templates"),
@@ -30,8 +30,8 @@ framework, on the framework's release cadence.
 
 ## What changed relative to Jinja2 3.1.6
 
-- The import package is `view`. Internal absolute imports, the code the
-  compiler emits (`from view.runtime import ...`), and the bytecode cache
+- The import package is `pboot.view`. Internal absolute imports, the code the
+  compiler emits (`from pboot.view.runtime import ...`), and the bytecode cache
   paths (`view/bytecode/`, `__view_%s.cache`) follow.
 - `__version__` is `3.1.6.1`, the fork's own version.
 - Upstream's own test suite is included and renamed; it is the correctness

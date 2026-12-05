@@ -1,9 +1,9 @@
 import pytest
 from markupsafe import Markup
 
-from view import Environment
-from view import TemplateAssertionError
-from view import TemplateRuntimeError
+from pboot.view import Environment
+from pboot.view import TemplateAssertionError
+from pboot.view import TemplateRuntimeError
 
 
 class MyDict(dict):

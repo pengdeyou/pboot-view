@@ -1,13 +1,13 @@
 import pytest
 
-from view import DictLoader
-from view import Environment
-from view import PrefixLoader
-from view import Template
-from view import TemplateAssertionError
-from view import TemplateNotFound
-from view import TemplateSyntaxError
-from view.utils import pass_context
+from pboot.view import DictLoader
+from pboot.view import Environment
+from pboot.view import PrefixLoader
+from pboot.view import Template
+from pboot.view import TemplateAssertionError
+from pboot.view import TemplateNotFound
+from pboot.view import TemplateSyntaxError
+from pboot.view.utils import pass_context
 
 
 class TestCorner:
@@ -570,7 +570,7 @@ class TestBug:
         assert env.get_template("main").render() == "123"
 
     def test_grouper_repr(self):
-        from view.filters import _GroupTuple
+        from pboot.view.filters import _GroupTuple
 
         t = _GroupTuple("foo", [1, 2])
         assert t.grouper == "foo"
@@ -579,7 +579,7 @@ class TestBug:
         assert str(t) == "('foo', [1, 2])"
 
     def test_custom_context(self, env):
-        from view.runtime import Context
+        from pboot.view.runtime import Context
 
         class MyContext(Context):
             pass
@@ -600,7 +600,7 @@ class TestBug:
     def test_markup_and_chainable_undefined(self):
         from markupsafe import Markup
 
-        from view.runtime import ChainableUndefined
+        from pboot.view.runtime import ChainableUndefined
 
         assert str(Markup(ChainableUndefined())) == ""
 

@@ -1,6 +1,25 @@
 pboot-view
 ==========
 
+Version 4.0.0
+-------------
+
+The import package moved from ``view`` to ``pboot.view``, so this is a major
+release: ``from view import Environment`` is now
+``from pboot.view import Environment``.
+
+-   One namespace for the whole stack (``pboot.core``, ``pboot.kernel``,
+    ``pboot.validator``, ``pboot.view``). ``core``, ``kernel`` and ``validator``
+    are all taken on PyPI already, and any generic top-level name can be
+    shadowed by a local variable of the same name.
+
+-   The compiler writes ``from pboot.view.runtime import ...`` into the modules
+    it generates, and ``PackageLoader()``'s default package name follows the new
+    path; bytecode caches keyed on the old module path are simply rebuilt.
+
+-   The wheel ships ``pboot/view/**`` only, so ``pboot/__init__.py`` stays owned
+    by the ``pboot`` distribution. Upstream's suite still passes: 909 tests.
+
 Version 3.1.6.2
 ---------------
 

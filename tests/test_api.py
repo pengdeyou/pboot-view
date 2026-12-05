@@ -4,29 +4,29 @@ from pathlib import Path
 
 import pytest
 
-from view import ChainableUndefined
-from view import DebugUndefined
-from view import DictLoader
-from view import Environment
-from view import is_undefined
-from view import make_logging_undefined
-from view import meta
-from view import StrictUndefined
-from view import Template
-from view import TemplatesNotFound
-from view import Undefined
-from view import UndefinedError
-from view.compiler import CodeGenerator
-from view.runtime import Context
-from view.utils import Cycler
-from view.utils import pass_context
-from view.utils import pass_environment
-from view.utils import pass_eval_context
+from pboot.view import ChainableUndefined
+from pboot.view import DebugUndefined
+from pboot.view import DictLoader
+from pboot.view import Environment
+from pboot.view import is_undefined
+from pboot.view import make_logging_undefined
+from pboot.view import meta
+from pboot.view import StrictUndefined
+from pboot.view import Template
+from pboot.view import TemplatesNotFound
+from pboot.view import Undefined
+from pboot.view import UndefinedError
+from pboot.view.compiler import CodeGenerator
+from pboot.view.runtime import Context
+from pboot.view.utils import Cycler
+from pboot.view.utils import pass_context
+from pboot.view.utils import pass_environment
+from pboot.view.utils import pass_eval_context
 
 
 class TestExtendedAPI:
     def test_item_and_attribute(self, env):
-        from view.sandbox import SandboxedEnvironment
+        from pboot.view.sandbox import SandboxedEnvironment
 
         for env in Environment(), SandboxedEnvironment():
             tmpl = env.from_string("{{ foo.items()|list }}")
@@ -150,8 +150,8 @@ class TestExtendedAPI:
         assert t.render(foo="<foo>") == "<foo>"
 
     def test_sandbox_max_range(self, env):
-        from view.sandbox import MAX_RANGE
-        from view.sandbox import SandboxedEnvironment
+        from pboot.view.sandbox import MAX_RANGE
+        from pboot.view.sandbox import SandboxedEnvironment
 
         env = SandboxedEnvironment()
         t = env.from_string("{% for item in range(total) %}{{ item }}{% endfor %}")

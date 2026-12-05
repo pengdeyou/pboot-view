@@ -1,10 +1,10 @@
 import pytest
 
-from view import Environment
-from view.bccache import Bucket
-from view.bccache import FileSystemBytecodeCache
-from view.bccache import MemcachedBytecodeCache
-from view.exceptions import TemplateNotFound
+from pboot.view import Environment
+from pboot.view.bccache import Bucket
+from pboot.view.bccache import FileSystemBytecodeCache
+from pboot.view.bccache import MemcachedBytecodeCache
+from pboot.view.exceptions import TemplateNotFound
 
 
 @pytest.fixture
