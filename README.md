@@ -1,6 +1,6 @@
 # pboot-view
 
-The template engine that ships with [pboot](https://github.com/pengdeyou/pboot).
+The template engine that ships with [pboot](https://gitee.com/pboot-org/pboot).
 
 It is a fork of **Jinja2 3.1.6** (BSD-3-Clause, Pallets) with exactly one
 structural change: the import package is `pboot_view` instead of `jinja2`, so

@@ -24,7 +24,7 @@ dependencies = ["markupsafe>=2.0"]
 i18n = ["Babel>=2.7"]
 
 [project.urls]
-Source = "https://github.com/pengdeyou/pboot-view"
+Source = "https://gitee.com/pboot-org/pboot-view"
 Homepage = "https://github.com/pengdeyou/pboot"
 
 [build-system]
