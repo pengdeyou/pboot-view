@@ -1,6 +1,29 @@
 pboot-view
 ==========
 
+Version 4.1.0
+-------------
+
+``markupsafe`` is replaced by ``pboot.view.markup``, so this package now has no
+runtime dependencies at all.
+
+-   ``pboot/view/markup.py`` reimplements ``Markup``, ``escape``,
+    ``escape_silent``, ``soft_str`` and ``EscapeFormatter`` on top of the
+    standard library, matching markupsafe 3.0.4's semantics including the
+    little-documented parts: ``replace`` escapes only ``new``,
+    ``ljust``/``rjust``/``center`` escape ``fillchar``, ``translate`` escapes the
+    mapping values, ``unescape``/``striptags`` return ``str``, ``striptags``
+    scans for tags instead of using a regex, ``__mod__`` wraps tuple, mapping
+    and single values differently, and ``__repr__`` round-trips through the
+    class name. ``tests/test_markup.py`` compares every case against the real
+    markupsafe when it is installed.
+
+-   ``repr()`` matters beyond debugging: the optimizer folds constant
+    expressions, so ``"<span>"|safe`` becomes a ``Const`` node at compile time
+    and is written into the generated module through ``repr()``. Without the
+    ``Markup(...)`` in ``__repr__`` the safety information was silently lost and
+    the value got escaped at render time.
+
 Version 4.0.0
 -------------
 

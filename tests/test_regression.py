@@ -598,8 +598,7 @@ class TestBug:
         assert tmpl.render(values=[]) == "0"
 
     def test_markup_and_chainable_undefined(self):
-        from markupsafe import Markup
-
+        from pboot.view.markup import Markup
         from pboot.view.runtime import ChainableUndefined
 
         assert str(Markup(ChainableUndefined())) == ""

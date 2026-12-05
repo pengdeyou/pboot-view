@@ -1,5 +1,5 @@
 import pytest
-from markupsafe import escape
+from pboot.view.markup import escape
 
 from pboot.view import Environment
 from pboot.view.exceptions import SecurityError

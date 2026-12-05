@@ -2,7 +2,7 @@ import random
 from collections import namedtuple
 
 import pytest
-from markupsafe import Markup
+from pboot.view.markup import Markup
 
 from pboot.view import Environment
 from pboot.view import StrictUndefined

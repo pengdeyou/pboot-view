@@ -4,7 +4,7 @@ from collections import namedtuple
 
 import pytest
 import trio
-from markupsafe import Markup
+from pboot.view.markup import Markup
 
 from pboot.view import Environment
 from pboot.view.async_utils import auto_aiter

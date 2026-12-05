@@ -5,7 +5,7 @@ from collections import deque
 from copy import copy as shallow_copy
 
 import pytest
-from markupsafe import Markup
+from pboot.view.markup import Markup
 
 from pboot.view.utils import consume
 from pboot.view.utils import generate_lorem_ipsum
