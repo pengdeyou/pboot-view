@@ -1,4 +1,4 @@
-"""pboot-view: the template engine that ships with pboot.
+"""pboot-view: the template engine that ships with pboot_web.
 
 A fork of Jinja2 3.1.6 (BSD-3-Clause, Pallets) with the import package renamed
 to ``view`` so pboot can depend on its own template engine instead of a

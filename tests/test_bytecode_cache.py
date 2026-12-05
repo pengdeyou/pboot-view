@@ -1,10 +1,10 @@
 import pytest
 
-from pboot.view import Environment
-from pboot.view.bccache import Bucket
-from pboot.view.bccache import FileSystemBytecodeCache
-from pboot.view.bccache import MemcachedBytecodeCache
-from pboot.view.exceptions import TemplateNotFound
+from pboot_web.view import Environment
+from pboot_web.view.bccache import Bucket
+from pboot_web.view.bccache import FileSystemBytecodeCache
+from pboot_web.view.bccache import MemcachedBytecodeCache
+from pboot_web.view.exceptions import TemplateNotFound
 
 
 @pytest.fixture

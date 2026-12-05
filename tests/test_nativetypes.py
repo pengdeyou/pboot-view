@@ -2,10 +2,10 @@ import math
 
 import pytest
 
-from pboot.view.exceptions import UndefinedError
-from pboot.view.nativetypes import NativeEnvironment
-from pboot.view.nativetypes import NativeTemplate
-from pboot.view.runtime import Undefined
+from pboot_web.view.exceptions import UndefinedError
+from pboot_web.view.nativetypes import NativeEnvironment
+from pboot_web.view.nativetypes import NativeTemplate
+from pboot_web.view.runtime import Undefined
 
 
 @pytest.fixture

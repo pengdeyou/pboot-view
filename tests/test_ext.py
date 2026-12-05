@@ -3,15 +3,15 @@ from io import BytesIO
 
 import pytest
 
-from pboot.view import DictLoader
-from pboot.view import Environment
-from pboot.view import nodes
-from pboot.view import pass_context
-from pboot.view import TemplateSyntaxError
-from pboot.view.exceptions import TemplateAssertionError
-from pboot.view.ext import Extension
-from pboot.view.lexer import count_newlines
-from pboot.view.lexer import Token
+from pboot_web.view import DictLoader
+from pboot_web.view import Environment
+from pboot_web.view import nodes
+from pboot_web.view import pass_context
+from pboot_web.view import TemplateSyntaxError
+from pboot_web.view.exceptions import TemplateAssertionError
+from pboot_web.view.ext import Extension
+from pboot_web.view.lexer import count_newlines
+from pboot_web.view.lexer import Token
 
 importable_object = 23
 
@@ -117,7 +117,7 @@ def npgettext(context, c, s, p, n):
 
 
 i18n_env = Environment(
-    loader=DictLoader(i18n_templates), extensions=["pboot.view.ext.i18n"]
+    loader=DictLoader(i18n_templates), extensions=["pboot_web.view.ext.i18n"]
 )
 i18n_env.globals.update(
     {
@@ -128,7 +128,7 @@ i18n_env.globals.update(
         "npgettext": npgettext,
     }
 )
-i18n_env_trimmed = Environment(extensions=["pboot.view.ext.i18n"])
+i18n_env_trimmed = Environment(extensions=["pboot_web.view.ext.i18n"])
 
 i18n_env_trimmed.policies["ext.i18n.trimmed"] = True
 i18n_env_trimmed.globals.update(
@@ -142,7 +142,7 @@ i18n_env_trimmed.globals.update(
 )
 
 newstyle_i18n_env = Environment(
-    loader=DictLoader(newstyle_i18n_templates), extensions=["pboot.view.ext.i18n"]
+    loader=DictLoader(newstyle_i18n_templates), extensions=["pboot_web.view.ext.i18n"]
 )
 newstyle_i18n_env.install_gettext_callables(  # type: ignore
     gettext, ngettext, newstyle=True, pgettext=pgettext, npgettext=npgettext
@@ -223,7 +223,7 @@ class TestExtensions:
         assert t.render() == "&lt;test&gt;"
 
     def test_loop_controls(self):
-        env = Environment(extensions=["pboot.view.ext.loopcontrols"])
+        env = Environment(extensions=["pboot_web.view.ext.loopcontrols"])
 
         tmpl = env.from_string(
             """
@@ -244,7 +244,7 @@ class TestExtensions:
         assert tmpl.render() == "12"
 
     def test_do(self):
-        env = Environment(extensions=["pboot.view.ext.do"])
+        env = Environment(extensions=["pboot_web.view.ext.do"])
         tmpl = env.from_string(
             """
             {%- set items = [] %}
@@ -306,7 +306,7 @@ class TestExtensions:
         assert ext[1].__class__ is T2
 
     def test_debug(self):
-        env = Environment(extensions=["pboot.view.ext.debug"])
+        env = Environment(extensions=["pboot_web.view.ext.debug"])
         t = env.from_string("Hello\n{% debug %}\nGoodbye")
         out = t.render()
 
@@ -385,7 +385,7 @@ class TestInternationalization:
         assert tmpl.render() == "  hello\n  world  "
 
     def test_extract(self):
-        from pboot.view.ext import babel_extract
+        from pboot_web.view.ext import babel_extract
 
         source = BytesIO(
             b"""
@@ -401,7 +401,7 @@ class TestInternationalization:
         ]
 
     def test_extract_trimmed(self):
-        from pboot.view.ext import babel_extract
+        from pboot_web.view.ext import babel_extract
 
         source = BytesIO(
             b"""
@@ -418,7 +418,7 @@ class TestInternationalization:
         ]
 
     def test_extract_trimmed_option(self):
-        from pboot.view.ext import babel_extract
+        from pboot_web.view.ext import babel_extract
 
         source = BytesIO(
             b"""
@@ -436,7 +436,7 @@ class TestInternationalization:
         ]
 
     def test_comment_extract(self):
-        from pboot.view.ext import babel_extract
+        from pboot_web.view.ext import babel_extract
 
         source = BytesIO(
             b"""
@@ -456,7 +456,7 @@ class TestInternationalization:
         ]
 
     def test_extract_context(self):
-        from pboot.view.ext import babel_extract
+        from pboot_web.view.ext import babel_extract
 
         source = BytesIO(
             b"""
@@ -547,7 +547,7 @@ class TestNewstyleInternationalization:
         assert tmpl.render(LANGUAGE="de", apples=5) == "5 Äpfel"
 
     def test_autoescape_support(self):
-        env = Environment(extensions=["pboot.view.ext.i18n"])
+        env = Environment(extensions=["pboot_web.view.ext.i18n"])
         env.install_gettext_callables(
             lambda x: "<strong>Wert: %(name)s</strong>",
             lambda s, p, n: s,

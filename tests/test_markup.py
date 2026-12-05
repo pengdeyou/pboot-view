@@ -11,7 +11,7 @@ import pytest
 
 markupsafe = pytest.importorskip("markupsafe")
 
-from pboot.view.markup import (  # noqa: E402
+from pboot_web.view.markup import (  # noqa: E402
     EscapeFormatter,
     Markup,
     escape,

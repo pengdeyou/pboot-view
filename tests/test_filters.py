@@ -2,13 +2,13 @@ import random
 from collections import namedtuple
 
 import pytest
-from pboot.view.markup import Markup
+from pboot_web.view.markup import Markup
 
-from pboot.view import Environment
-from pboot.view import StrictUndefined
-from pboot.view import TemplateRuntimeError
-from pboot.view import UndefinedError
-from pboot.view.exceptions import TemplateAssertionError
+from pboot_web.view import Environment
+from pboot_web.view import StrictUndefined
+from pboot_web.view import TemplateRuntimeError
+from pboot_web.view import UndefinedError
+from pboot_web.view.exceptions import TemplateAssertionError
 
 
 class Magic:

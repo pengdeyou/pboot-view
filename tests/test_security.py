@@ -1,14 +1,14 @@
 import pytest
-from pboot.view.markup import escape
+from pboot_web.view.markup import escape
 
-from pboot.view import Environment
-from pboot.view.exceptions import SecurityError
-from pboot.view.exceptions import TemplateRuntimeError
-from pboot.view.exceptions import TemplateSyntaxError
-from pboot.view.nodes import EvalContext
-from pboot.view.sandbox import ImmutableSandboxedEnvironment
-from pboot.view.sandbox import SandboxedEnvironment
-from pboot.view.sandbox import unsafe
+from pboot_web.view import Environment
+from pboot_web.view.exceptions import SecurityError
+from pboot_web.view.exceptions import TemplateRuntimeError
+from pboot_web.view.exceptions import TemplateSyntaxError
+from pboot_web.view.nodes import EvalContext
+from pboot_web.view.sandbox import ImmutableSandboxedEnvironment
+from pboot_web.view.sandbox import SandboxedEnvironment
+from pboot_web.view.sandbox import unsafe
 
 
 class PrivateStuff:

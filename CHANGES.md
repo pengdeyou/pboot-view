@@ -1,13 +1,17 @@
+## 5.0.0
+
+- Import package renamed to ``pboot_web.view``.
+
 pboot-view
 ==========
 
 Version 4.1.0
 -------------
 
-``markupsafe`` is replaced by ``pboot.view.markup``, so this package now has no
+``markupsafe`` is replaced by ``pboot_web.view.markup``, so this package now has no
 runtime dependencies at all.
 
--   ``pboot/view/markup.py`` reimplements ``Markup``, ``escape``,
+-   ``pboot-web/view/markup.py`` reimplements ``Markup``, ``escape``,
     ``escape_silent``, ``soft_str`` and ``EscapeFormatter`` on top of the
     standard library, matching markupsafe 3.0.4's semantics including the
     little-documented parts: ``replace`` escapes only ``new``,
@@ -27,21 +31,21 @@ runtime dependencies at all.
 Version 4.0.0
 -------------
 
-The import package moved from ``view`` to ``pboot.view``, so this is a major
+The import package moved from ``view`` to ``pboot_web.view``, so this is a major
 release: ``from view import Environment`` is now
-``from pboot.view import Environment``.
+``from pboot_web.view import Environment``.
 
--   One namespace for the whole stack (``pboot.core``, ``pboot.kernel``,
-    ``pboot.validator``, ``pboot.view``). ``core``, ``kernel`` and ``validator``
+-   One namespace for the whole stack (``pboot_web.core``, ``pboot_web.kernel``,
+    ``pboot_web.validator``, ``pboot_web.view``). ``core``, ``kernel`` and ``validator``
     are all taken on PyPI already, and any generic top-level name can be
     shadowed by a local variable of the same name.
 
--   The compiler writes ``from pboot.view.runtime import ...`` into the modules
+-   The compiler writes ``from pboot_web.view.runtime import ...`` into the modules
     it generates, and ``PackageLoader()``'s default package name follows the new
     path; bytecode caches keyed on the old module path are simply rebuilt.
 
--   The wheel ships ``pboot/view/**`` only, so ``pboot/__init__.py`` stays owned
-    by the ``pboot`` distribution. Upstream's suite still passes: 909 tests.
+-   The wheel ships ``pboot-web/view/**`` only, so ``pboot-web/__init__.py`` stays owned
+    by the ``pboot-web`` distribution. Upstream's suite still passes: 909 tests.
 
 Version 3.1.6.2
 ---------------
@@ -54,7 +58,7 @@ Version 3.1.6.2
 Version 3.1.6.1
 ---------------
 
-Forked from Jinja2 3.1.6 (BSD-3-Clause, Pallets) so pboot owns its template
+Forked from Jinja2 3.1.6 (BSD-3-Clause, Pallets) so pboot-web owns its template
 engine instead of pinning a third-party one.
 
 -   Package renamed to ``view``. Internal absolute imports, the import the
@@ -67,7 +71,7 @@ engine instead of pinning a third-party one.
 
 -   The public API is unchanged. ``Environment``, ``Template``, every loader,
     filter, test, extension, the sandbox, the native types and the async
-    variants keep their names and behaviour; pboot's ``Jinja2Templates``
+    variants keep their names and behaviour; pboot-web's ``Jinja2Templates``
     equivalent works against this package without a single call site changing
     anything but the import.
 
@@ -80,9 +84,9 @@ Not done yet, listed so it does not get lost:
 
 -   ``markupsafe`` is still a dependency, exactly as upstream. Removing it (a
     pure-Python ``Markup``/``escape`` with the C path optional) is the next step
-    towards pboot having no third-party dependencies at all.
+    towards pboot-web having no third-party dependencies at all.
 
 -   Upstream's ``docs/`` tree was not carried over; it documents Jinja2's
     syntax, which is this package's syntax, but the paths inside it point at
-    ``jinja2``. The API reference that matters for pboot lives in pboot's own
+    ``jinja2``. The API reference that matters for pboot-web lives in pboot-web's own
     docs.

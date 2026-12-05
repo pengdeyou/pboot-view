@@ -1,13 +1,13 @@
 import pytest
 
-from pboot.view import DictLoader
-from pboot.view import Environment
-from pboot.view import PrefixLoader
-from pboot.view import Template
-from pboot.view import TemplateAssertionError
-from pboot.view import TemplateNotFound
-from pboot.view import TemplateSyntaxError
-from pboot.view.utils import pass_context
+from pboot_web.view import DictLoader
+from pboot_web.view import Environment
+from pboot_web.view import PrefixLoader
+from pboot_web.view import Template
+from pboot_web.view import TemplateAssertionError
+from pboot_web.view import TemplateNotFound
+from pboot_web.view import TemplateSyntaxError
+from pboot_web.view.utils import pass_context
 
 
 class TestCorner:
@@ -570,7 +570,7 @@ class TestBug:
         assert env.get_template("main").render() == "123"
 
     def test_grouper_repr(self):
-        from pboot.view.filters import _GroupTuple
+        from pboot_web.view.filters import _GroupTuple
 
         t = _GroupTuple("foo", [1, 2])
         assert t.grouper == "foo"
@@ -579,7 +579,7 @@ class TestBug:
         assert str(t) == "('foo', [1, 2])"
 
     def test_custom_context(self, env):
-        from pboot.view.runtime import Context
+        from pboot_web.view.runtime import Context
 
         class MyContext(Context):
             pass
@@ -598,8 +598,8 @@ class TestBug:
         assert tmpl.render(values=[]) == "0"
 
     def test_markup_and_chainable_undefined(self):
-        from pboot.view.markup import Markup
-        from pboot.view.runtime import ChainableUndefined
+        from pboot_web.view.markup import Markup
+        from pboot_web.view.runtime import ChainableUndefined
 
         assert str(Markup(ChainableUndefined())) == ""
 

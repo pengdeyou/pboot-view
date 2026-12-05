@@ -5,15 +5,15 @@ from collections import deque
 from copy import copy as shallow_copy
 
 import pytest
-from pboot.view.markup import Markup
+from pboot_web.view.markup import Markup
 
-from pboot.view.utils import consume
-from pboot.view.utils import generate_lorem_ipsum
-from pboot.view.utils import LRUCache
-from pboot.view.utils import missing
-from pboot.view.utils import object_type_repr
-from pboot.view.utils import select_autoescape
-from pboot.view.utils import urlize
+from pboot_web.view.utils import consume
+from pboot_web.view.utils import generate_lorem_ipsum
+from pboot_web.view.utils import LRUCache
+from pboot_web.view.utils import missing
+from pboot_web.view.utils import object_type_repr
+from pboot_web.view.utils import select_autoescape
+from pboot_web.view.utils import urlize
 
 
 class TestLRUCache:

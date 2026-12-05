@@ -4,29 +4,29 @@ from pathlib import Path
 
 import pytest
 
-from pboot.view import ChainableUndefined
-from pboot.view import DebugUndefined
-from pboot.view import DictLoader
-from pboot.view import Environment
-from pboot.view import is_undefined
-from pboot.view import make_logging_undefined
-from pboot.view import meta
-from pboot.view import StrictUndefined
-from pboot.view import Template
-from pboot.view import TemplatesNotFound
-from pboot.view import Undefined
-from pboot.view import UndefinedError
-from pboot.view.compiler import CodeGenerator
-from pboot.view.runtime import Context
-from pboot.view.utils import Cycler
-from pboot.view.utils import pass_context
-from pboot.view.utils import pass_environment
-from pboot.view.utils import pass_eval_context
+from pboot_web.view import ChainableUndefined
+from pboot_web.view import DebugUndefined
+from pboot_web.view import DictLoader
+from pboot_web.view import Environment
+from pboot_web.view import is_undefined
+from pboot_web.view import make_logging_undefined
+from pboot_web.view import meta
+from pboot_web.view import StrictUndefined
+from pboot_web.view import Template
+from pboot_web.view import TemplatesNotFound
+from pboot_web.view import Undefined
+from pboot_web.view import UndefinedError
+from pboot_web.view.compiler import CodeGenerator
+from pboot_web.view.runtime import Context
+from pboot_web.view.utils import Cycler
+from pboot_web.view.utils import pass_context
+from pboot_web.view.utils import pass_environment
+from pboot_web.view.utils import pass_eval_context
 
 
 class TestExtendedAPI:
     def test_item_and_attribute(self, env):
-        from pboot.view.sandbox import SandboxedEnvironment
+        from pboot_web.view.sandbox import SandboxedEnvironment
 
         for env in Environment(), SandboxedEnvironment():
             tmpl = env.from_string("{{ foo.items()|list }}")
@@ -150,8 +150,8 @@ class TestExtendedAPI:
         assert t.render(foo="<foo>") == "<foo>"
 
     def test_sandbox_max_range(self, env):
-        from pboot.view.sandbox import MAX_RANGE
-        from pboot.view.sandbox import SandboxedEnvironment
+        from pboot_web.view.sandbox import MAX_RANGE
+        from pboot_web.view.sandbox import SandboxedEnvironment
 
         env = SandboxedEnvironment()
         t = env.from_string("{% for item in range(total) %}{{ item }}{% endfor %}")

@@ -1,10 +1,10 @@
 import pytest
 
-from pboot.view import DictLoader
-from pboot.view import Environment
-from pboot.view import TemplateRuntimeError
-from pboot.view import TemplateSyntaxError
-from pboot.view import UndefinedError
+from pboot_web.view import DictLoader
+from pboot_web.view import Environment
+from pboot_web.view import TemplateRuntimeError
+from pboot_web.view import TemplateSyntaxError
+from pboot_web.view import UndefinedError
 
 
 @pytest.fixture

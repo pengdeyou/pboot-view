@@ -4,13 +4,13 @@ import pickle
 
 import pytest
 
-from pboot.view import ChainableUndefined
-from pboot.view import DebugUndefined
-from pboot.view import StrictUndefined
-from pboot.view import Template
-from pboot.view import TemplateRuntimeError
-from pboot.view import Undefined
-from pboot.view.runtime import LoopContext
+from pboot_web.view import ChainableUndefined
+from pboot_web.view import DebugUndefined
+from pboot_web.view import StrictUndefined
+from pboot_web.view import Template
+from pboot_web.view import TemplateRuntimeError
+from pboot_web.view import Undefined
+from pboot_web.view.runtime import LoopContext
 
 TEST_IDX_TEMPLATE_STR_1 = (
     "[{% for i in lst|reverse %}(len={{ loop.length }},"

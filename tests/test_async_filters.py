@@ -4,10 +4,10 @@ from collections import namedtuple
 
 import pytest
 import trio
-from pboot.view.markup import Markup
+from pboot_web.view.markup import Markup
 
-from pboot.view import Environment
-from pboot.view.async_utils import auto_aiter
+from pboot_web.view import Environment
+from pboot_web.view.async_utils import auto_aiter
 
 
 async def make_aiter(iter):

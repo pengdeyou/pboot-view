@@ -639,7 +639,7 @@ def htmlsafe_json_dumps(
 ) -> Markup:
     """Serialize an object to a string of JSON with :func:`json.dumps`,
     then replace HTML-unsafe characters with Unicode escapes and mark
-    the result safe with :class:`~pboot.view.markup.Markup`.
+    the result safe with :class:`~pboot_web.view.markup.Markup`.
 
     This is available in templates as the ``|tojson`` filter.
 

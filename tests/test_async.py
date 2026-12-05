@@ -3,15 +3,15 @@ import asyncio
 import pytest
 import trio
 
-from pboot.view import ChainableUndefined
-from pboot.view import DictLoader
-from pboot.view import Environment
-from pboot.view import Template
-from pboot.view.async_utils import auto_aiter
-from pboot.view.exceptions import TemplateNotFound
-from pboot.view.exceptions import TemplatesNotFound
-from pboot.view.exceptions import UndefinedError
-from pboot.view.nativetypes import NativeEnvironment
+from pboot_web.view import ChainableUndefined
+from pboot_web.view import DictLoader
+from pboot_web.view import Environment
+from pboot_web.view import Template
+from pboot_web.view.async_utils import auto_aiter
+from pboot_web.view.exceptions import TemplateNotFound
+from pboot_web.view.exceptions import TemplatesNotFound
+from pboot_web.view.exceptions import UndefinedError
+from pboot_web.view.nativetypes import NativeEnvironment
 
 
 def _asyncio_run(async_fn, *args):

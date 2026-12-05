@@ -1,15 +1,15 @@
 import pytest
 
-from pboot.view import Environment
-from pboot.view import nodes
-from pboot.view import Template
-from pboot.view import TemplateSyntaxError
-from pboot.view import UndefinedError
-from pboot.view.lexer import Token
-from pboot.view.lexer import TOKEN_BLOCK_BEGIN
-from pboot.view.lexer import TOKEN_BLOCK_END
-from pboot.view.lexer import TOKEN_EOF
-from pboot.view.lexer import TokenStream
+from pboot_web.view import Environment
+from pboot_web.view import nodes
+from pboot_web.view import Template
+from pboot_web.view import TemplateSyntaxError
+from pboot_web.view import UndefinedError
+from pboot_web.view.lexer import Token
+from pboot_web.view.lexer import TOKEN_BLOCK_BEGIN
+from pboot_web.view.lexer import TOKEN_BLOCK_END
+from pboot_web.view.lexer import TOKEN_EOF
+from pboot_web.view.lexer import TokenStream
 
 
 class TestTokenStream:
@@ -103,7 +103,7 @@ class TestLexer:
         assert tmpl.render() == pformat("foo") + "|" + pformat("bär")
 
     def test_operators(self, env):
-        from pboot.view.lexer import operators
+        from pboot_web.view.lexer import operators
 
         for test, expect in operators.items():
             if test in "([{}])":
