@@ -1,6 +1,14 @@
 pboot-view
 ==========
 
+Version 3.1.6.2
+---------------
+
+-   Import package renamed ``pboot_view`` → ``view``; the distribution name
+    stays ``pboot-view``. Internal absolute imports, the ``PackageLoader``
+    default package name, the bytecode cache keys and the test suite's package
+    references moved with it.
+
 Version 3.1.6.1
 ---------------
 
