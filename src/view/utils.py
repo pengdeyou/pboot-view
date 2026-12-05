@@ -36,7 +36,7 @@ concat = "".join
 
 
 def pass_context(f: F) -> F:
-    """Pass the :class:`~pboot_view.runtime.Context` as the first argument
+    """Pass the :class:`~view.runtime.Context` as the first argument
     to the decorated function when called while rendering a template.
 
     Can be used on functions, filters, and tests.
@@ -53,7 +53,7 @@ def pass_context(f: F) -> F:
 
 
 def pass_eval_context(f: F) -> F:
-    """Pass the :class:`~pboot_view.nodes.EvalContext` as the first argument
+    """Pass the :class:`~view.nodes.EvalContext` as the first argument
     to the decorated function when called while rendering a template.
     See :ref:`eval-context`.
 
@@ -70,7 +70,7 @@ def pass_eval_context(f: F) -> F:
 
 
 def pass_environment(f: F) -> F:
-    """Pass the :class:`~pboot_view.Environment` as the first argument to
+    """Pass the :class:`~view.Environment` as the first argument to
     the decorated function when called while rendering a template.
 
     Can be used on functions, filters, and tests.
@@ -591,7 +591,7 @@ def select_autoescape(
     If you want to enable it for all templates created from strings or
     for all templates with `.html` and `.xml` extensions::
 
-        from pboot_view import Environment, select_autoescape
+        from view import Environment, select_autoescape
         env = Environment(autoescape=select_autoescape(
             enabled_extensions=('html', 'xml'),
             default_for_string=True,
@@ -600,7 +600,7 @@ def select_autoescape(
     Example configuration to turn it on at all times except if the template
     ends with `.txt`::
 
-        from pboot_view import Environment, select_autoescape
+        from view import Environment, select_autoescape
         env = Environment(autoescape=select_autoescape(
             disabled_extensions=('txt',),
             default_for_string=True,

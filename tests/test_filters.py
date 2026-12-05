@@ -4,11 +4,11 @@ from collections import namedtuple
 import pytest
 from markupsafe import Markup
 
-from pboot_view import Environment
-from pboot_view import StrictUndefined
-from pboot_view import TemplateRuntimeError
-from pboot_view import UndefinedError
-from pboot_view.exceptions import TemplateAssertionError
+from view import Environment
+from view import StrictUndefined
+from view import TemplateRuntimeError
+from view import UndefinedError
+from view.exceptions import TemplateAssertionError
 
 
 class Magic:

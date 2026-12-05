@@ -127,7 +127,7 @@ def _environment_config_check(environment: _env_bound) -> _env_bound:
     """Perform a sanity check on the environment."""
     assert issubclass(
         environment.undefined, Undefined
-    ), "'undefined' must be a subclass of 'pboot_view.Undefined'."
+    ), "'undefined' must be a subclass of 'view.Undefined'."
     assert (
         environment.block_start_string
         != environment.variable_start_string
@@ -265,7 +265,7 @@ class Environment:
 
     #: if this environment is sandboxed.  Modifying this variable won't make
     #: the environment sandboxed though.  For a real sandboxed environment
-    #: have a look at pboot_view.sandbox.  This flag alone controls the code
+    #: have a look at view.sandbox.  This flag alone controls the code
     #: generation by the compiler.
     sandboxed = False
 
@@ -280,13 +280,13 @@ class Environment:
     shared = False
 
     #: the class that is used for code generation.  See
-    #: :class:`~pboot_view.compiler.CodeGenerator` for more information.
+    #: :class:`~view.compiler.CodeGenerator` for more information.
     code_generator_class: t.Type["CodeGenerator"] = CodeGenerator
 
     concat = "".join
 
     #: the context class that is used for templates.  See
-    #: :class:`~pboot_view.runtime.Context` for more information.
+    #: :class:`~view.runtime.Context` for more information.
     context_class: t.Type[Context] = Context
 
     template_class: t.Type["Template"]
@@ -666,7 +666,7 @@ class Environment:
         state: t.Optional[str] = None,
     ) -> TokenStream:
         """Called by the parser to do the preprocessing and filtering
-        for all the extensions.  Returns a :class:`~pboot_view.lexer.TokenStream`.
+        for all the extensions.  Returns a :class:`~view.lexer.TokenStream`.
         """
         source = self.preprocess(source, name, filename)
         stream = self.lexer.tokenize(source, name, filename, state)
@@ -1555,7 +1555,7 @@ class TemplateModule:
 
 
 class TemplateExpression:
-    """The :meth:`pboot_view.Environment.compile_expression` method returns an
+    """The :meth:`view.Environment.compile_expression` method returns an
     instance of this object.  It encapsulates the expression-like access
     to the template with an expression it wraps.
     """

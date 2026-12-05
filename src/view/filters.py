@@ -565,10 +565,10 @@ def do_default(
         {{ ''|default('the string was empty', true) }}
 
     .. versionchanged:: 2.11
-       It's now possible to configure the :class:`~pboot_view.Environment` with
-       :class:`~pboot_view.ChainableUndefined` to make the `default` filter work
+       It's now possible to configure the :class:`~view.Environment` with
+       :class:`~view.ChainableUndefined` to make the `default` filter work
        on nested elements and attributes that may contain undefined values
-       in the chain without getting an :exc:`~pboot_view.UndefinedError`.
+       in the chain without getting an :exc:`~view.UndefinedError`.
     """
     if isinstance(value, Undefined) or (boolean and not value):
         return default_value

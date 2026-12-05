@@ -1,7 +1,7 @@
 """pboot-view: the template engine that ships with pboot.
 
 A fork of Jinja2 3.1.6 (BSD-3-Clause, Pallets) with the import package renamed
-to ``pboot_view`` so pboot can depend on its own template engine instead of a
+to ``view`` so pboot can depend on its own template engine instead of a
 third-party one. The public API is unchanged: ``Environment``, ``Template``,
 the loaders, the filters, the sandbox and the extensions all behave as they do
 upstream. See ``CHANGES.md`` for the fork history and ``LICENSE.txt`` for the
@@ -40,4 +40,4 @@ from .utils import pass_environment as pass_environment
 from .utils import pass_eval_context as pass_eval_context
 from .utils import select_autoescape as select_autoescape
 
-__version__ = "3.1.6.1"
+__version__ = "3.1.6.2"

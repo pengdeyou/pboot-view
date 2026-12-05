@@ -4,10 +4,10 @@ from traceback import format_exception
 
 import pytest
 
-from pboot_view import ChoiceLoader
-from pboot_view import DictLoader
-from pboot_view import Environment
-from pboot_view import TemplateSyntaxError
+from view import ChoiceLoader
+from view import DictLoader
+from view import Environment
+from view import TemplateSyntaxError
 
 
 @pytest.fixture
@@ -54,7 +54,7 @@ ZeroDivisionError: (int(eger)? )?division (or modulo )?by zero
             """(?sm)
   File ".*?syntaxerror.html", line 4, in (template|<module>)
     \\{% endif %\\}.*?
-(pboot_view\\.exceptions\\.)?TemplateSyntaxError: Encountered unknown tag 'endif'. Jinja \
+(view\\.exceptions\\.)?TemplateSyntaxError: Encountered unknown tag 'endif'. Jinja \
 was looking for the following tags: 'endfor' or 'else'. The innermost block that needs \
 to be closed is 'for'.
     """,
@@ -70,7 +70,7 @@ to be closed is 'for'.
   File ".*debug.pyc?", line \d+, in test
     raise TemplateSyntaxError\("wtf", 42\)(
     \^{36})?
-(pboot_view\.exceptions\.)?TemplateSyntaxError: wtf
+(view\.exceptions\.)?TemplateSyntaxError: wtf
   line 42""",
         )
 
@@ -97,8 +97,8 @@ to be closed is 'for'.
         assert exc_info.value.source is not None
 
     def test_local_extraction(self):
-        from pboot_view.debug import get_template_locals
-        from pboot_view.runtime import missing
+        from view.debug import get_template_locals
+        from view.runtime import missing
 
         locals = get_template_locals(
             {

@@ -48,7 +48,7 @@ class BaseLoader:
     A very basic example for a loader that looks up templates on the file
     system could look like this::
 
-        from pboot_view import BaseLoader, TemplateNotFound
+        from view import BaseLoader, TemplateNotFound
         from os.path import join, exists, getmtime
 
         class MyLoader(BaseLoader):
@@ -635,7 +635,7 @@ class ModuleLoader(BaseLoader):
             str, "os.PathLike[str]", t.Sequence[t.Union[str, "os.PathLike[str]"]]
         ],
     ) -> None:
-        package_name = f"_pboot_view_module_templates_{id(self):x}"
+        package_name = f"_view_module_templates_{id(self):x}"
 
         # create a fake module that looks for the templates in the
         # path given.

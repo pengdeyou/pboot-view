@@ -108,10 +108,10 @@ class Extension:
     def filter_stream(
         self, stream: "TokenStream"
     ) -> t.Union["TokenStream", t.Iterable["Token"]]:
-        """It's passed a :class:`~pboot_view.lexer.TokenStream` that can be used
+        """It's passed a :class:`~view.lexer.TokenStream` that can be used
         to filter tokens returned.  This method has to return an iterable of
-        :class:`~pboot_view.lexer.Token`\\s, but it doesn't have to return a
-        :class:`~pboot_view.lexer.TokenStream`.
+        :class:`~view.lexer.Token`\\s, but it doesn't have to return a
+        :class:`~view.lexer.TokenStream`.
         """
         return stream
 
@@ -145,7 +145,7 @@ class Extension:
         lineno: t.Optional[int] = None,
     ) -> nodes.Call:
         """Call a method of the extension.  This is a shortcut for
-        :meth:`attr` + :class:`pboot_view.nodes.Call`.
+        :meth:`attr` + :class:`view.nodes.Call`.
         """
         if args is None:
             args = []
@@ -622,9 +622,9 @@ class DebugExtension(Extension):
 
     .. code-block:: text
 
-        {'context': {'cycler': <class 'pboot_view.utils.Cycler'>,
+        {'context': {'cycler': <class 'view.utils.Cycler'>,
                      ...,
-                     'namespace': <class 'pboot_view.utils.Namespace'>},
+                     'namespace': <class 'view.utils.Namespace'>},
          'filters': ['abs', 'attr', 'batch', 'capitalize', 'center', 'count', 'd',
                      ..., 'urlencode', 'urlize', 'wordcount', 'wordwrap', 'xmlattr'],
          'tests': ['!=', '<', '<=', '==', '>', '>=', 'callable', 'defined',
@@ -672,7 +672,7 @@ def extract_from_ast(
 
     This example explains the behavior:
 
-    >>> from pboot_view import Environment
+    >>> from view import Environment
     >>> env = Environment()
     >>> node = env.parse('{{ (_("foo"), _(), ngettext("foo", "bar", 42)) }}')
     >>> list(extract_from_ast(node))

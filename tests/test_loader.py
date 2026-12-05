@@ -11,11 +11,11 @@ from pathlib import Path
 
 import pytest
 
-from pboot_view import Environment
-from pboot_view import loaders
-from pboot_view import PackageLoader
-from pboot_view.exceptions import TemplateNotFound
-from pboot_view.loaders import split_template_path
+from view import Environment
+from view import loaders
+from view import PackageLoader
+from view.exceptions import TemplateNotFound
+from view.loaders import split_template_path
 
 
 class TestLoaders:
@@ -433,4 +433,4 @@ def test_pep_451_import_hook():
 
 def test_package_loader_no_dir() -> None:
     with pytest.raises(ValueError, match="could not find a 'templates' directory"):
-        PackageLoader("pboot_view")
+        PackageLoader("view")

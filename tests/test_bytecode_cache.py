@@ -1,10 +1,10 @@
 import pytest
 
-from pboot_view import Environment
-from pboot_view.bccache import Bucket
-from pboot_view.bccache import FileSystemBytecodeCache
-from pboot_view.bccache import MemcachedBytecodeCache
-from pboot_view.exceptions import TemplateNotFound
+from view import Environment
+from view.bccache import Bucket
+from view.bccache import FileSystemBytecodeCache
+from view.bccache import MemcachedBytecodeCache
+from view.exceptions import TemplateNotFound
 
 
 @pytest.fixture
@@ -51,7 +51,7 @@ class TestMemcachedBytecodeCache:
         b = Bucket(None, "key", "")
         b.code = "code"
         m.dump_bytecode(b)
-        assert memcached.key == "pboot_view/bytecode/key"
+        assert memcached.key == "view/bytecode/key"
 
         b = Bucket(None, "key", "")
         m.load_bytecode(b)

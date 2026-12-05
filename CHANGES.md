@@ -7,11 +7,11 @@ Version 3.1.6.1
 Forked from Jinja2 3.1.6 (BSD-3-Clause, Pallets) so pboot owns its template
 engine instead of pinning a third-party one.
 
--   Package renamed to ``pboot_view``. Internal absolute imports, the import the
+-   Package renamed to ``view``. Internal absolute imports, the import the
     compiler writes into generated template modules
-    (``from pboot_view.runtime import ...``), the default bytecode cache prefix
-    (``pboot_view/bytecode/``) and the default cache file names
-    (``__pboot_view_%s.cache``, ``_pboot_view-cache-<uid>``) follow the rename;
+    (``from view.runtime import ...``), the default bytecode cache prefix
+    (``view/bytecode/``) and the default cache file names
+    (``__view_%s.cache``, ``_view-cache-<uid>``) follow the rename;
     the on-disk cache of a Jinja2 install is not picked up, which is what you
     want — they are different engines with different generated code.
 

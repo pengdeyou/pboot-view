@@ -2,8 +2,8 @@ from pathlib import Path
 
 import pytest
 
-from pboot_view import loaders
-from pboot_view.environment import Environment
+from view import loaders
+from view.environment import Environment
 
 
 @pytest.fixture

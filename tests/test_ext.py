@@ -3,15 +3,15 @@ from io import BytesIO
 
 import pytest
 
-from pboot_view import DictLoader
-from pboot_view import Environment
-from pboot_view import nodes
-from pboot_view import pass_context
-from pboot_view import TemplateSyntaxError
-from pboot_view.exceptions import TemplateAssertionError
-from pboot_view.ext import Extension
-from pboot_view.lexer import count_newlines
-from pboot_view.lexer import Token
+from view import DictLoader
+from view import Environment
+from view import nodes
+from view import pass_context
+from view import TemplateSyntaxError
+from view.exceptions import TemplateAssertionError
+from view.ext import Extension
+from view.lexer import count_newlines
+from view.lexer import Token
 
 importable_object = 23
 
@@ -117,7 +117,7 @@ def npgettext(context, c, s, p, n):
 
 
 i18n_env = Environment(
-    loader=DictLoader(i18n_templates), extensions=["pboot_view.ext.i18n"]
+    loader=DictLoader(i18n_templates), extensions=["view.ext.i18n"]
 )
 i18n_env.globals.update(
     {
@@ -128,7 +128,7 @@ i18n_env.globals.update(
         "npgettext": npgettext,
     }
 )
-i18n_env_trimmed = Environment(extensions=["pboot_view.ext.i18n"])
+i18n_env_trimmed = Environment(extensions=["view.ext.i18n"])
 
 i18n_env_trimmed.policies["ext.i18n.trimmed"] = True
 i18n_env_trimmed.globals.update(
@@ -142,7 +142,7 @@ i18n_env_trimmed.globals.update(
 )
 
 newstyle_i18n_env = Environment(
-    loader=DictLoader(newstyle_i18n_templates), extensions=["pboot_view.ext.i18n"]
+    loader=DictLoader(newstyle_i18n_templates), extensions=["view.ext.i18n"]
 )
 newstyle_i18n_env.install_gettext_callables(  # type: ignore
     gettext, ngettext, newstyle=True, pgettext=pgettext, npgettext=npgettext
@@ -223,7 +223,7 @@ class TestExtensions:
         assert t.render() == "&lt;test&gt;"
 
     def test_loop_controls(self):
-        env = Environment(extensions=["pboot_view.ext.loopcontrols"])
+        env = Environment(extensions=["view.ext.loopcontrols"])
 
         tmpl = env.from_string(
             """
@@ -244,7 +244,7 @@ class TestExtensions:
         assert tmpl.render() == "12"
 
     def test_do(self):
-        env = Environment(extensions=["pboot_view.ext.do"])
+        env = Environment(extensions=["view.ext.do"])
         tmpl = env.from_string(
             """
             {%- set items = [] %}
@@ -306,7 +306,7 @@ class TestExtensions:
         assert ext[1].__class__ is T2
 
     def test_debug(self):
-        env = Environment(extensions=["pboot_view.ext.debug"])
+        env = Environment(extensions=["view.ext.debug"])
         t = env.from_string("Hello\n{% debug %}\nGoodbye")
         out = t.render()
 
@@ -385,7 +385,7 @@ class TestInternationalization:
         assert tmpl.render() == "  hello\n  world  "
 
     def test_extract(self):
-        from pboot_view.ext import babel_extract
+        from view.ext import babel_extract
 
         source = BytesIO(
             b"""
@@ -401,7 +401,7 @@ class TestInternationalization:
         ]
 
     def test_extract_trimmed(self):
-        from pboot_view.ext import babel_extract
+        from view.ext import babel_extract
 
         source = BytesIO(
             b"""
@@ -418,7 +418,7 @@ class TestInternationalization:
         ]
 
     def test_extract_trimmed_option(self):
-        from pboot_view.ext import babel_extract
+        from view.ext import babel_extract
 
         source = BytesIO(
             b"""
@@ -436,7 +436,7 @@ class TestInternationalization:
         ]
 
     def test_comment_extract(self):
-        from pboot_view.ext import babel_extract
+        from view.ext import babel_extract
 
         source = BytesIO(
             b"""
@@ -456,7 +456,7 @@ class TestInternationalization:
         ]
 
     def test_extract_context(self):
-        from pboot_view.ext import babel_extract
+        from view.ext import babel_extract
 
         source = BytesIO(
             b"""
@@ -547,7 +547,7 @@ class TestNewstyleInternationalization:
         assert tmpl.render(LANGUAGE="de", apples=5) == "5 Äpfel"
 
     def test_autoescape_support(self):
-        env = Environment(extensions=["pboot_view.ext.i18n"])
+        env = Environment(extensions=["view.ext.i18n"])
         env.install_gettext_callables(
             lambda x: "<strong>Wert: %(name)s</strong>",
             lambda s, p, n: s,
